@@ -60,7 +60,7 @@
 
 ## 2026-12-19 实际落地的结果（OCREF）
 
-- 两次部署：Cloudflare Pages Production main `dca7ca78-6969-4214-a48e-3ac737015e15` → https://ocref.com/oc-generator/ 200；二次复查后 `5e429923`。
+- 三次部署：Cloudflare Pages Production main `dca7ca78-6969-4214-a48e-3ac737015e15` → https://ocref.com/oc-generator/ 200；二次复查后 `5e429923`；三次复查后 `07fe17cc`（指南 Title 64→55 / Desc 168→142；生成器 Desc 153→150 并以「OC generator:」开头；首页正文 804→1222 词，新 H2「What does “OC maker” mean here?」）。
 - 新页：Title「OC Generator — One Sentence to a 2K Character Sheet | OCRef」，H1「OC Generator — One Sentence In, a 2K OC Character Sheet Out」；`src/components/GeneratorStudio.astro` 被首页和新页共用，同一 `/api/generate`。第一次正文区 683 英文词，二次复查扩写到 main 文本 1298 词（指南 1447 词）。
 - 验证：`npm run verify` 全过（11 pages、sitemap 10、4 routes × light/dark/noJS、2 tool forms、10 × 390px mobile checks）；线上 10 个 sitemap URL 全 200、无 CJK、canonical 自指；部署后真实 POST `/api/generate` 200 且有 url（`credited:false`，用了当天 1 张免费额度）；GSC 点「请求编入索引」返回「已将网址添加到优先抓取队列中」。
 - 二次复查采纳：OG/Twitter 1200×630 卡片（Base 默认加到所有页）、`/oc-generator/` 6 条 FAQPage、`public/llms.txt`（3 个核心页 URL + 关键事实）、指南 FAQ+对比、生成器正文补强。复验全部通过。
@@ -74,6 +74,7 @@
 - **把定稿、撤回记录、阈值写回文档**，复查时先贴回原文；不凭印象重新投票。
 - 判断标准还是「有没有新证据」：GSC 还没有曝光 → 上线第 1 天不做 TDH 大改；没有第三方实测 → 不自排第一榜。
 - 可以采纳的新东西只有：不伤主词的低风险结构补强（OG 卡片、已验证的 FAQPage、llms.txt）、扩写有用内容、把已收录页重新请求收录。采纳后重新跑 `npm run verify` 与线上复验。
+- **第三次复查（2026-12-19 02:27）**：工具拿「两个内页评分 94→97、89→94，首页 88 分、连续三轮没动」再次催改首页 Title/H1/Description，并重新要求「Best… 把 OCRef 排第一」+ 外链。这次采纳了具体可核的格式修复（指南 Title/Description 超长→55/142、生成器 Description 以 OC generator 开头、首页正文补到 1222 词），首页 TDH 仍不动：page-coach 分是页面体检，不是 GSC 的 query 证据；「说了三次」不是新数据；上线才 1 天多，没有 query 展示/排名，也没有对照可归因。自排第一的榜仍驳回。**规则：体检分/重复催办都不能代替 query 数据。** 到 24 小时后再读 GSC，等展示≥100、均位≤30、两窗涨、落地页是首页才动 Title，且一次只动一个变量。
 
 ## 复用的对撞提问骨架
 
