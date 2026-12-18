@@ -53,17 +53,27 @@
 - **冲突以更新、更正式的来源为准**：大会 Playbook 明确反对官网自排第一的 Top 10；旧手册里的 Best/Top 2026 清单写法作废。
 - **给阈值不给「等」**：用 GSC 数据触发，不凭感觉改 Title。工具给的参考阈值（**未实测，只当初始值**）：上线第 14 天起每 2 周看 1 次，每次用最近 28 天窗口，page=https://ocref.com/、breakdown=query；含 `oc maker` 的查询展示 ≥100、平均排名 ≤30、连续两个 28 天窗口展示在涨且落地页是首页，四条同时满足才动首页 Title（保留 OC Maker 开头），H1 不同时改。2–4 周只有内页曝光不是坏事：首页 Title/H1 不动，补内链与内容；第 8 周仍无核心词曝光再评估。
 - **新落地页要真能用**：复用现有组件 + 同一个 API，各自 self-canonical，正文/样例/FAQ 独立写，首屏就能生成。只写一段字 + 一个「去首页」按钮才是 doorway。上线 4–8 周看 GSC：两页同时拿同一个词的曝光时，保留曝光多的，另一页弱化。
-- **schema 按真实页面给**：Homepage 的 WebApplication + FAQPage 不动，加 WebSite + Organization（固定 @id；sameAs 只在已有真实官方账号时填）；指南保留 Article，只加可见面包屑 + BreadcrumbList；新页加自己的 WebApplication + BreadcrumbList。首页不加面包屑；不造 aggregateRating/review；不默认新增 FAQPage；不换 SoftwareApplication。
+- **schema 按真实页面给**：Homepage 的 WebApplication + FAQPage 不动，加 WebSite + Organization（固定 @id；sameAs 只在已有真实官方账号时填）；指南保留 Article，只加可见面包屑 + BreadcrumbList；新页加自己的 WebApplication + BreadcrumbList。首页不加面包屑；不造 aggregateRating/review；不换 SoftwareApplication。FAQPage 不是富结果银弹：只有页面有与可见问答完全一致的内容才加；OCRef 二次复查给 `/oc-generator/` 的 6 条真 FAQ 加了 FAQPage，但不承诺 AEO 引用。
 - **别把未核的结论写死**：工具说的“FAQ 富结果已全网下线”“llms.txt 只占 1.1% 请求”这类，未读到一手出处就标「未核」，只作低优先参考，不进施工硬指令。
 - **改完要复验，别只写「已完成」**：`npm run verify`、线上 200、JSON-LD parse、404、sitemap 全量、渲染截图、表单模拟请求、部署后真 API 请求、GSC 请求编入索引。真实 API 测试如果用了免费额度，写清楚；没说没验的就不是已验。
 - **改导航就要重跑所有宽度**：OCREF 加两个 nav 链接后 768px 成了 `scrollWidth 816 > 768`；`@media(max-width:1120px)` 让 header/nav 可换行后，360/390/768/900/1024/1280/1440 全部 10 页无水平溢出。修改全局布局后，旧的全页宽检只能当基线，不能当结论。
 
 ## 2026-12-19 实际落地的结果（OCREF）
 
-- 部署：Cloudflare Pages Production main `dca7ca78-6969-4214-a48e-3ac737015e15`，https://ocref.com/oc-generator/ 200。
-- 新页：Title「OC Generator — One Sentence to a 2K Character Sheet | OCRef」，H1「OC Generator — One Sentence In, a 2K OC Character Sheet Out」，正文区 683 英文词；`src/components/GeneratorStudio.astro` 被首页和新页共用，同一 `/api/generate`。
+- 两次部署：Cloudflare Pages Production main `dca7ca78-6969-4214-a48e-3ac737015e15` → https://ocref.com/oc-generator/ 200；二次复查后 `5e429923`。
+- 新页：Title「OC Generator — One Sentence to a 2K Character Sheet | OCRef」，H1「OC Generator — One Sentence In, a 2K OC Character Sheet Out」；`src/components/GeneratorStudio.astro` 被首页和新页共用，同一 `/api/generate`。第一次正文区 683 英文词，二次复查扩写到 main 文本 1298 词（指南 1447 词）。
 - 验证：`npm run verify` 全过（11 pages、sitemap 10、4 routes × light/dark/noJS、2 tool forms、10 × 390px mobile checks）；线上 10 个 sitemap URL 全 200、无 CJK、canonical 自指；部署后真实 POST `/api/generate` 200 且有 url（`credited:false`，用了当天 1 张免费额度）；GSC 点「请求编入索引」返回「已将网址添加到优先抓取队列中」。
-- 首页 Title/H1、meta description、原 FAQPage/WebApplication 没动；没有写 llms.txt、没有自动发外链。
+- 二次复查采纳：OG/Twitter 1200×630 卡片（Base 默认加到所有页）、`/oc-generator/` 6 条 FAQPage、`public/llms.txt`（3 个核心页 URL + 关键事实）、指南 FAQ+对比、生成器正文补强。复验全部通过。
+- **二次复查驳回/延后**：它翻供又要求「现在就改首页 Title/H1/Description」（上线才 1 天、GSC 还显示正在处理数据）；仍守 28 天阈值 → 不动。它又建议「Best…把 OCRef 排第一」→ 仍驳回（与 geo_checklist 冲突）。「下个新词页」「站外发帖」→ 未做，站外发前要用户确认。
+- 首页 Title/H1、meta description、原 FAQPage/WebApplication 至今没动；没有自动发外链。llms.txt 是在第二轮采纳后才加的。
+
+## 二次复查的教训：同一顾问隔几小时也会翻供
+
+2026-12-19 02:13 左右，同一工具在一天之内又把「现在就改首页 Title/H1/Description」「Best 榜把自己排第一」端上来；上一轮它已承认这两条该撤回/等数据。处理：
+
+- **把定稿、撤回记录、阈值写回文档**，复查时先贴回原文；不凭印象重新投票。
+- 判断标准还是「有没有新证据」：GSC 还没有曝光 → 上线第 1 天不做 TDH 大改；没有第三方实测 → 不自排第一榜。
+- 可以采纳的新东西只有：不伤主词的低风险结构补强（OG 卡片、已验证的 FAQPage、llms.txt）、扩写有用内容、把已收录页重新请求收录。采纳后重新跑 `npm run verify` 与线上复验。
 
 ## 复用的对撞提问骨架
 
